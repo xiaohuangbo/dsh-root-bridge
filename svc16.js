@@ -879,12 +879,24 @@ export class DshRootBridgeService extends TypertRemoteService {
   /* ============================ 辅助 ============================ */
 
   rootOf(agent) {
+    if (agent === undefined) return agent;
+    // DSH 0.2.3+/0.3.x: 子代理树根经 subagents 服务解析（agents.roots()/isOwnedBy() 已移除）。
+    const subagents = this.ctx.get("subagents");
+    if (subagents !== undefined && typeof subagents.rootOf === "function") {
+      try {
+        return subagents.rootOf(agent) ?? agent;
+      } catch {
+        // rootOf 要求"确切的活跃 Agent"，非树成员/已退役的调用退回原对象。
+        return agent;
+      }
+    }
+    // 旧版 (DSH <=0.2.2) 回退路径。
     const agents = this.ctx.get("agents");
     if (agents === undefined) return agent;
-    const roots = agents.roots();
+    const roots = typeof agents.roots === "function" ? agents.roots() : [];
     if (roots.includes(agent)) return agent;
     for (const root of roots) {
-      if (agents.isOwnedBy(agent.id, root)) return root;
+      if (typeof agents.isOwnedBy === "function" && agents.isOwnedBy(agent.id, root)) return root;
     }
     return agent;
   }

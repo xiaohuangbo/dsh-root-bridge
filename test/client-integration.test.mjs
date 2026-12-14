@@ -11,7 +11,7 @@
  *
  * Run: node test/client-integration.test.mjs
  */
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { dirname, join } from 'node:path';
 import { createRequire } from 'node:module';
@@ -21,7 +21,22 @@ import assert from 'node:assert/strict';
 const here = dirname(fileURLToPath(import.meta.url));
 const bundleDir = join(here, '..');
 const requireFromBundle = createRequire(join(bundleDir, 'package.json'));
-const installed = '/usr/lib/node_modules/@deepseek-ai/dsh/node_modules/@deepseek-ai';
+
+/* 定位本机 DSH 安装的 node_modules（升级后网关/注册表 client bundle 的真实来源）。 */
+function findDshPackages() {
+  const candidates = [];
+  if (process.env.DSH_INSTALL_DIR) candidates.push(join(process.env.DSH_INSTALL_DIR, 'node_modules', '@deepseek-ai'));
+  candidates.push(
+    '/home/xiaohuangbo/.local/lib/node_modules/@deepseek-ai/dsh/node_modules/@deepseek-ai',
+    '/usr/lib/node_modules/@deepseek-ai/dsh/node_modules/@deepseek-ai',
+    '/usr/local/lib/node_modules/@deepseek-ai/dsh/node_modules/@deepseek-ai',
+  );
+  for (const dir of candidates) {
+    if (existsSync(join(dir, 'dsh-api-gateway/lib/client.browser.js'))) return dir;
+  }
+  return candidates[0];
+}
+const installed = findDshPackages();
 
 /* ---------------- load real cordis + zod ---------------- */
 const cordisUrl = pathToFileURL(requireFromBundle.resolve('@deepseek-ai/cordis')).href;
