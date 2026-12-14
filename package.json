@@ -44,8 +44,8 @@
   ],
   "scripts": {
     "test": "node test/config-getters.test.mjs && node test/ask-flow.test.mjs && node test/client-contract.test.mjs && node test/client-integration.test.mjs",
-    "publish:npm": "npm publish --registry=https://registry.npmjs.org --access public",
-    "publish:gh": "npm publish --registry=https://npm.pkg.github.com",
+    "publish:npm": "npm publish --@xiaohuangbo:registry=https://registry.npmjs.org --registry=https://registry.npmjs.org --access public",
+    "publish:gh": "npm publish --@xiaohuangbo:registry=https://npm.pkg.github.com --registry=https://npm.pkg.github.com",
     "publish:both": "npm run publish:npm && npm run publish:gh"
   },
   "dependencies": {},
