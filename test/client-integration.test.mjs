@@ -167,8 +167,8 @@ try {
 assert.deepEqual(errors, [], 'plugin activation must not log guard failures');
 
 /* ---------------- the mounted namespace must be live ---------------- */
-const namespace = root.get('remote.dsh-root-bridge');
-assert.ok(namespace !== undefined, 'remote.dsh-root-bridge namespace service must exist after $mount');
+const namespace = root.get('remote:dsh-root-bridge');
+assert.ok(namespace !== undefined, 'remote:dsh-root-bridge namespace service must exist after $mount');
 for (const method of ['decide', 'submitPassword', 'status', 'setMode', 'getConfig', 'update']) {
   assert.equal(typeof namespace[method], 'function', `namespace must expose ${method}()`);
 }
@@ -206,5 +206,5 @@ assert.deepEqual(
 );
 
 console.log('PASS: client half activates in a real Cordis context with the shipped typert registry and gateway client');
-console.log('  namespace:', 'remote.dsh-root-bridge (decide/submitPassword/status)');
+console.log('  namespace:', 'remote:dsh-root-bridge (decide/submitPassword/status)');
 console.log('  carrier calls:', rpcCalls.map((call) => call.endpoint).join(', '));

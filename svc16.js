@@ -880,7 +880,7 @@ export class DshRootBridgeService extends TypertRemoteService {
 
   rootOf(agent) {
     if (agent === undefined) return agent;
-    // DSH 0.2.3+/0.3.x: 子代理树根经 subagents 服务解析（agents.roots()/isOwnedBy() 已移除）。
+    // DSH 0.2.3+/0.3.x/0.4.x: 子代理树根经 subagents 服务解析（agents.roots()/isOwnedBy() 已移除）。
     const subagents = this.ctx.get("subagents");
     if (subagents !== undefined && typeof subagents.rootOf === "function") {
       try {

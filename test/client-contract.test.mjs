@@ -170,7 +170,7 @@ const ctx = {
     return typeof cleanup === 'function' ? cleanup : () => {};
   },
   get(key) {
-    return key === `remote.${'dsh-root-bridge'}` ? {} : undefined;
+    return key === `remote:${'dsh-root-bridge'}` ? {} : undefined;
   },
   remote: {
     async $mount(contribution) {

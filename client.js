@@ -930,7 +930,7 @@ window.__ModuleLoader__.load({
         readDsh();
         const off = typeof locale?.subscribe === 'function' ? locale.subscribe(() => readDsh()) : undefined;
 
-        const bridge = ctx.get(`remote.${NAMESPACE}`);
+        const bridge = ctx.get(`remote:${NAMESPACE}`);
         if (bridge !== undefined) {
           Promise.resolve()
             .then(() => bridge.getConfig())
@@ -963,7 +963,7 @@ window.__ModuleLoader__.load({
           if (stopped || inFlight) return;
           if (store.current !== null) return; // 已有弹窗在显示
           if (typeof document !== 'undefined' && document.visibilityState === 'hidden') return;
-          const bridge = ctx.get(`remote.${NAMESPACE}`);
+          const bridge = ctx.get(`remote:${NAMESPACE}`);
           if (bridge === undefined) return;
           inFlight = true;
           Promise.resolve()
@@ -980,7 +980,7 @@ window.__ModuleLoader__.load({
               if (request === undefined) return;
               remember(request.requestId);
               promptUser(request).then((decision) => {
-                const api = ctx.get(`remote.${NAMESPACE}`);
+                const api = ctx.get(`remote:${NAMESPACE}`);
                 if (api === undefined) return;
                 if (request.kind === 'approval') {
                   Promise.resolve(api.decide(request.requestId, decision?.decision ?? 'deny')).catch(() => {});
@@ -1010,7 +1010,7 @@ window.__ModuleLoader__.load({
 
       // 5) 底栏模式切换（composer 工具行左侧，与 dsh-ide-git 状态胶囊同一槽位）
       guard('input-bar mode switch', () => {
-        const api = () => ctx.get(`remote.${NAMESPACE}`);
+        const api = () => ctx.get(`remote:${NAMESPACE}`);
         const boundT = ctx.locale.bind(NS);
         return ctx.slots.inject('conversation.input.left', () => ctx.slots.register({
           name: 'conversation.input.left', id: 'dsh-root-bridge.mode', order: 30, locale: NS,
@@ -1025,7 +1025,7 @@ window.__ModuleLoader__.load({
 
       // 6) 设置面板里的独立「Root 权限」设置页（与 memory-eternal 等插件同一机制）
       guard('settings section', () => {
-        const api = () => ctx.get(`remote.${NAMESPACE}`);
+        const api = () => ctx.get(`remote:${NAMESPACE}`);
         return ctx.slots.inject('settings.section', () => ctx.slots.register({
           name: 'settings.section', id: 'root-bridge', order: 30, label: () => ctx.locale.bind(NS)('settings.nav'), locale: NS,
           inject: () => ({ rootBridge: {

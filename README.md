@@ -83,7 +83,7 @@ Escalation itself is pluggable — `sudo` (real uid 0) or `run0 --empower` (full
 
 ## Installation / 安装
 
-**Requirements / 环境要求**：Linux, DeepSeek Harness `0.3.0-rc.1` (or later; for older harnesses use plugin 1.0.4), and either `sudo` or `run0` (systemd ≥ 258 for `run0 --empower`). / Linux、DeepSeek Harness `0.3.0-rc.1` 及以上（旧宿主请用插件 1.0.4），并且具备 `sudo` 或 `run0`（`run0 --empower` 需要 systemd ≥ 258）。
+**Requirements / 环境要求**：Linux, DeepSeek Harness `0.4.0-rc.1` (or later; for older harnesses use plugin 1.0.5 for 0.3.x, 1.0.4 for 0.2.x), and either `sudo` or `run0` (systemd ≥ 258 for `run0 --empower`). / Linux、DeepSeek Harness `0.4.0-rc.1` 及以上（旧宿主请用插件 1.0.5（0.3.x）或 1.0.4（0.2.x）），并且具备 `sudo` 或 `run0`（`run0 --empower` 需要 systemd ≥ 258）。
 
 ### From npm (recommended) / 从 npm 安装（推荐）
 
@@ -195,7 +195,7 @@ All fields are volatile — changes apply immediately. / 全部字段为 volatil
 
 ## Verified behavior / 实测结果
 
-Tested on Arch-based Linux, systemd 262, DSH 0.2.2-rc.1 → 0.3.0-rc.1 (plugin 1.0.5 adapts to 0.3.0-rc.1: `agents.roots()/isOwnedBy()` → `subagents.rootOf()`, React 19 client runtime, typert-protocol 0.3.x peer). / 实测环境：Arch 系 Linux、systemd 262、DSH 0.2.2-rc.1 与 0.3.0-rc.1（1.0.5 完成 0.3 适配：`agents.roots()/isOwnedBy()` 迁移到 `subagents.rootOf()`、客户端运行于 React 19、typert-protocol peer 升到 0.3.x）。
+Tested on Arch-based Linux, systemd 262, DSH 0.2.2-rc.1 → 0.4.0-rc.1 (plugin 1.0.6 adapts to 0.4.0-rc.1: Cordis associated service key `remote.dsh-root-bridge` → `remote:dsh-root-bridge`, typert-protocol 0.4.x peer; plugin 1.0.5 adapts to 0.3.0-rc.1: `agents.roots()/isOwnedBy()` → `subagents.rootOf()`, React 19 client runtime). / 实测环境：Arch 系 Linux、systemd 262、DSH 0.2.2-rc.1 至 0.4.0-rc.1（1.0.6 完成 0.4 适配：Cordis 关联服务键名 `remote.dsh-root-bridge` 改为 `remote:dsh-root-bridge`、typert-protocol peer 升到 0.4.x；1.0.5 完成 0.3 适配：`agents.roots()/isOwnedBy()` 迁移到 `subagents.rootOf()`、客户端运行于 React 19）。
 
 | Mode / 模式 | Escalation / 提权方式 | Popups / 弹窗 | Result / 结果 |
 | --- | --- | --- | --- |
@@ -253,8 +253,8 @@ Implementation notes (read before touching this code) / 实现要点（改代码
 
 ```json
 "peerDependencies": {
-  "@deepseek-ai/schemastery": "^3.19.0",
-  "@deepseek-ai/dsh-typert-protocol": ">=0.3.0-rc.1 <0.4.0-0"
+  "@deepseek-ai/schemastery": "^3.21.0",
+  "@deepseek-ai/dsh-typert-protocol": ">=0.4.0-rc.1 <0.5.0-0"
 }
 ```
 
@@ -264,8 +264,8 @@ They are mirrored into `devDependencies` so `npm test` works in a fresh clone.
 
 ```json
 "peerDependencies": {
-  "@deepseek-ai/schemastery": "^3.19.0",
-  "@deepseek-ai/dsh-typert-protocol": ">=0.3.0-rc.1 <0.4.0-0"
+  "@deepseek-ai/schemastery": "^3.21.0",
+  "@deepseek-ai/dsh-typert-protocol": ">=0.4.0-rc.1 <0.5.0-0"
 }
 ```
 
